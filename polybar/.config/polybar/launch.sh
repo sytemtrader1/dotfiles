@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
-pkill -x polybar
-while pgrep -u $UID -x polybar >/dev/null; do sleep 0.5; done
-polybar main &
+pkill -9 polybar 2>/dev/null
+sleep 0.3
+polybar main >/dev/null 2>&1 &
