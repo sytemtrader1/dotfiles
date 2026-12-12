@@ -49,7 +49,7 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+bindsym $mod+Return exec alacritty
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -189,3 +189,17 @@ bar {
         status_command i3status
 }
 exec_always --no-startup-id feh --bg-fill ~/Bilder/wallpapers/Knights.png
+
+# --- Gruvbox Light Rice (Modern) ---
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders smart
+
+gaps inner 12
+gaps outer 6
+
+# Fensterfarben (Rahmen | Hintergrund | Text | Indikator | Child-Border)
+client.focused          #d65d0e #efe3c4 #3b3630 #d65d0e   #d65d0e
+client.focused_inactive #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
+client.unfocused        #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
+client.urgent           #cc241d #cc241d #efe3c4 #cc241d   #cc241d
