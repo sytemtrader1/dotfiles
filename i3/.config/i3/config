@@ -201,3 +201,6 @@ client.focused_inactive #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
 client.unfocused        #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
 client.urgent           #cc241d #cc241d #efe3c4 #cc241d   #cc241d
 exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec --no-startup-id pipewire
+exec --no-startup-id wireplumber
+exec --no-startup-id pipewire-pulse
