@@ -205,3 +205,15 @@ exec --no-startup-id pipewire
 exec --no-startup-id wireplumber
 exec --no-startup-id pipewire-pulse
 exec_always --no-startup-id sh -c "pkill -x picom; picom -b"
+
+# --- Benachrichtigungen (Dunst) ---
+exec_always --no-startup-id sh -c "pkill -x dunst; dunst &"
+
+# --- Lautstaerke-Tasten (ALSA Karte 0) ---
+bindsym XF86AudioRaiseVolume exec --no-startup-id amixer -c 0 sset Master 5%+
+bindsym XF86AudioLowerVolume exec --no-startup-id amixer -c 0 sset Master 5%-
+bindsym XF86AudioMute exec --no-startup-id amixer -c 0 sset Master toggle
+
+# --- Helligkeits-Tasten ---
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
