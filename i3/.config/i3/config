@@ -217,3 +217,4 @@ bindsym XF86AudioMute exec --no-startup-id amixer -c 0 sset Master toggle
 # --- Helligkeits-Tasten ---
 bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5% && notify-send -t 800 "Helligkeit" "$(brightnessctl -m | grep -o [0-9]*%)"
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && notify-send -t 800 "Helligkeit" "$(brightnessctl -m | grep -o [0-9]*%)"
+exec_always --no-startup-id setxkbmap de
