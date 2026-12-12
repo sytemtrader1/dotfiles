@@ -201,9 +201,7 @@ client.focused_inactive #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
 client.unfocused        #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
 client.urgent           #cc241d #cc241d #efe3c4 #cc241d   #cc241d
 exec_always --no-startup-id ~/.config/polybar/launch.sh
-exec --no-startup-id pipewire
 exec --no-startup-id wireplumber
-exec --no-startup-id pipewire-pulse
 exec_always --no-startup-id sh -c "pkill -x picom; picom -b"
 
 # --- Benachrichtigungen (Dunst) ---
@@ -218,3 +216,6 @@ bindsym XF86AudioMute exec --no-startup-id amixer -c 0 sset Master toggle
 bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5% && notify-send -t 800 "Helligkeit" "$(brightnessctl -m | grep -o [0-9]*%)"
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && notify-send -t 800 "Helligkeit" "$(brightnessctl -m | grep -o [0-9]*%)"
 exec_always --no-startup-id setxkbmap de
+
+# --- Audio (PipeWire konfliktfrei starten) ---
+exec --no-startup-id sh -c "pipewire & sleep 1; pgrep -x pipewire-pulse >/dev/null || pipewire-pulse & pgrep -x wireplumber >/dev/null || wireplumber &"
