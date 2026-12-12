@@ -1,0 +1,12 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus";
+    font: "JetBrainsMono Nerd Font Bold 11";
+    display-drun: "  Apps";
+    display-run: "  Befehl";
+    display-window: "  Fenster";
+    drun-display-format: "{name}";
+}
+
+@theme "gruvbox-light"
