@@ -35,3 +35,9 @@ blue    = "#076678"
 magenta = "#8f3f71"
 cyan    = "#427b58"
 white   = "#3b3630"
+
+[keyboard]
+bindings = [
+  { key = "V", mods = "Control|Shift", action = "Paste" },
+  { key = "C", mods = "Control|Shift", action = "Copy" },
+]
