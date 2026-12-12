@@ -185,9 +185,6 @@ bindsym $mod+r mode "resize"
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
-bar {
-        status_command i3status
-}
 exec_always --no-startup-id feh --bg-fill ~/Bilder/wallpapers/Knights.png
 
 # --- Gruvbox Light Rice (Modern) ---
@@ -203,3 +200,4 @@ client.focused          #d65d0e #efe3c4 #3b3630 #d65d0e   #d65d0e
 client.focused_inactive #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
 client.unfocused        #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
 client.urgent           #cc241d #cc241d #efe3c4 #cc241d   #cc241d
+exec_always --no-startup-id ~/.config/polybar/launch.sh
