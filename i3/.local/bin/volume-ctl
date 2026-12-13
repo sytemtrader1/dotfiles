@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+case "${1:-}" in
+    up)
+        amixer -q -c 0 sset Master 5%+ unmute
+        ;;
+    down)
+        amixer -q -c 0 sset Master 5%- unmute
+        ;;
+    mute)
+        amixer -q -c 0 sset Master toggle
+        ;;
+esac
+
+STATE="$(amixer -c 0 get Master | awk -F'[][]' '/Left:|Mono:/ { print ($4=="off" ? "Stumm" : $2); exit }')"
+pgrep -x dunst >/dev/null || nohup dunst >/dev/null 2>&1 </dev/null &
+notify-send -t 800 -r 9110 "Lautstärke" "$STATE"

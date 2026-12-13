@@ -154,6 +154,6 @@ i3-msg reload >/dev/null
 "$HOME/.config/polybar/launch.sh" >/dev/null 2>&1 &
 pkill -HUP xsettingsd 2>/dev/null || xsettingsd >/dev/null 2>&1 &
 pkill -x dunst 2>/dev/null || true
-dunst >/dev/null 2>&1 &
+nohup dunst >/dev/null 2>&1 </dev/null &
 sleep 0.2
 notify-send -t 1200 "Theme gewechselt" "Gruvbox ${NEXT^} aktiv"
