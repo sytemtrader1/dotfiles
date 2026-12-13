@@ -114,6 +114,19 @@ if os.path.isfile(gtk2_path):
         t = t.replace(old_i, icon_theme)
     open(gtk2_path, "w", encoding="utf-8").write(t)
 
+
+# xsettingsd fuer Live-GTK & Firefox-Rahmen aktualisieren
+xs_path = os.path.join(dot, "xsettingsd/.config/xsettingsd/xsettingsd.conf")
+if os.path.isfile(xs_path):
+    t = open(xs_path, "r", encoding="utf-8").read()
+    for old_t in ("Gruvbox-Orange-Light", "Gruvbox-Orange-Dark"):
+        t = t.replace(old_t, gtk_theme)
+    for old_i in ("Papirus-Light", "Papirus-Dark"):
+        t = t.replace(old_i, icon_theme)
+    t = t.replace("Gtk/ApplicationPreferDarkTheme 0", f"Gtk/ApplicationPreferDarkTheme {prefer_dark}")
+    t = t.replace("Gtk/ApplicationPreferDarkTheme 1", f"Gtk/ApplicationPreferDarkTheme {prefer_dark}")
+    open(xs_path, "w", encoding="utf-8").write(t)
+
 # Wallpaper-Zeile in i3 dauerhaft mitziehen
 i3_path = os.path.join(dot, "i3/.config/i3/config")
 if os.path.isfile(i3_path):
@@ -138,6 +151,7 @@ fi
 
 i3-msg reload >/dev/null
 "$HOME/.config/polybar/launch.sh" >/dev/null 2>&1 &
+pkill -HUP xsettingsd 2>/dev/null || xsettingsd >/dev/null 2>&1 &
 pkill -x dunst 2>/dev/null || true
 dunst >/dev/null 2>&1 &
 sleep 0.2

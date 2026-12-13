@@ -185,7 +185,7 @@ bindsym $mod+r mode "resize"
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
-exec_always --no-startup-id feh --bg-fill /home/ralph/Bilder/wallpapers/Knights.png
+exec_always --no-startup-id feh --bg-fill /home/ralph/Bilder/wallpapers/elegant.png
 
 # --- Gruvbox Light Rice (Modern) ---
 default_border pixel 2
@@ -196,10 +196,10 @@ gaps inner 12
 gaps outer 6
 
 # Fensterfarben (Rahmen | Hintergrund | Text | Indikator | Child-Border)
-client.focused          #d65d0e #efe3c4 #3b3630 #d65d0e   #d65d0e
-client.focused_inactive #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
-client.unfocused        #c7b897 #dfd0ad #7c6f64 #c7b897   #c7b897
-client.urgent           #cc241d #cc241d #efe3c4 #cc241d   #cc241d
+client.focused          #fe8019 #282828 #ebdbb2 #fe8019   #fe8019
+client.focused_inactive #504945 #1d2021 #a89984 #504945   #504945
+client.unfocused        #504945 #1d2021 #a89984 #504945   #504945
+client.urgent           #fb4934 #fb4934 #282828 #fb4934   #fb4934
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 exec --no-startup-id wireplumber
 exec_always --no-startup-id sh -c "pkill -x picom; picom -b"
@@ -220,3 +220,4 @@ exec_always --no-startup-id setxkbmap de
 # --- Audio (PipeWire konfliktfrei starten) ---
 exec --no-startup-id sh -c "pipewire & sleep 1; pgrep -x pipewire-pulse >/dev/null || pipewire-pulse & pgrep -x wireplumber >/dev/null || wireplumber &"
 bindsym $mod+Shift+t exec --no-startup-id ~/.local/bin/theme-toggle
+exec_always --no-startup-id sh -c "pkill -x xsettingsd; xsettingsd &"

@@ -5,8 +5,8 @@ syntax on
 
 " --- Gruvbox Light Design ---
 set termguicolors
-set background=light
-let g:gruvbox_contrast_light = 'soft'
+set background=dark
+let g:gruvbox_contrast_dark = 'soft'
 colorscheme gruvbox
 
 " --- Saubere Optik & Bedienung ---
@@ -49,3 +49,16 @@ nnoremap <leader>e :Lexplore<CR>
 " --- Fuzzy File Finder (fzf) ---
 set rtp+=/usr/share/fzf/vim
 nnoremap <leader>f :FZF<CR>
+
+" --- Automatisch Light/Dark aus theme-toggle uebernehmen ---
+function! SyncGruvboxTheme()
+  let l:mode_file = expand('~/.cache/theme_mode')
+  if filereadable(l:mode_file)
+    let l:m = trim(readfile(l:mode_file)[0])
+    if (l:m ==# 'dark' || l:m ==# 'light') && &background !=# l:m
+      execute 'set background=' . l:m
+      colorscheme gruvbox
+    endif
+  endif
+endfunction
+autocmd FocusGained,BufEnter,VimEnter * call SyncGruvboxTheme()

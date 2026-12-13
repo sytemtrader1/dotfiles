@@ -1,10 +1,10 @@
 * {
-    bg:          #efe3c4;
-    bg-alt:      #dfd0ad;
-    fg:          #3b3630;
-    fg-muted:    #7c6f64;
-    accent:      #d65d0e;
-    border-col:  #c7b897;
+    bg:          #282828;
+    bg-alt:      #1d2021;
+    fg:          #ebdbb2;
+    fg-muted:    #a89984;
+    accent:      #fe8019;
+    border-col:  #504945;
 
     background-color: transparent;
     text-color:       @fg;
@@ -58,7 +58,7 @@ element {
 
 element selected.normal {
     background-color: @accent;
-    text-color:       #fbf1c7;
+    text-color:       #3c3836;
 }
 
 element-icon {
