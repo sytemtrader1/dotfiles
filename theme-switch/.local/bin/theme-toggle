@@ -75,8 +75,8 @@ for rel in targets:
 btop_path = os.path.join(dot, "btop/.config/btop/btop.conf")
 if os.path.isfile(btop_path):
     t = open(btop_path, "r", encoding="utf-8").read()
-    t = t.replace('color_theme = "gruvbox_light"', f'color_theme = "gruvbox_{mode}"')
-    t = t.replace('color_theme = "gruvbox_dark"', f'color_theme = "gruvbox_{mode}"')
+    t = t.replace('color_theme = "gruvbox_{mode}_hc"', f'color_theme = "gruvbox_{mode}"')
+    t = t.replace('color_theme = "gruvbox_{mode}_hc"', f'color_theme = "gruvbox_{mode}"')
     open(btop_path, "w", encoding="utf-8").write(t)
 
 # Vim
