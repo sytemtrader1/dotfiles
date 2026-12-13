@@ -5,8 +5,8 @@ syntax on
 
 " --- Gruvbox Light Design ---
 set termguicolors
-set background=dark
-let g:gruvbox_contrast_dark = 'soft'
+set background=light
+let g:gruvbox_contrast_light = 'soft'
 colorscheme gruvbox
 
 " --- Saubere Optik & Bedienung ---

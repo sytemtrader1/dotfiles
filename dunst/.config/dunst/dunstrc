@@ -15,7 +15,7 @@
     padding = 12
     horizontal_padding = 14
     frame_width = 2
-    frame_color = "#fe8019"
+    frame_color = "#d65d0e"
     separator_color = frame
     corner_radius = 8
 
@@ -27,19 +27,19 @@
     max_icon_size = 48
 
 [urgency_low]
-    background = "#1d2021"
-    foreground = "#a89984"
-    frame_color = "#504945"
+    background = "#dfd0ad"
+    foreground = "#7c6f64"
+    frame_color = "#c7b897"
     timeout = 4
 
 [urgency_normal]
-    background = "#282828"
-    foreground = "#ebdbb2"
-    frame_color = "#fe8019"
+    background = "#efe3c4"
+    foreground = "#3b3630"
+    frame_color = "#d65d0e"
     timeout = 6
 
 [urgency_critical]
-    background = "#fb4934"
-    foreground = "#3c3836"
-    frame_color = "#cc241d"
+    background = "#cc241d"
+    foreground = "#fbf1c7"
+    frame_color = "#9d0006"
     timeout = 0

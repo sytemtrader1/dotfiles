@@ -7,42 +7,42 @@ set statusbar-v-padding 6
 set page-padding 8
 
 # --- Gruvbox Light UI (abgestimmt auf Knights.png) ---
-set default-bg "#282828"
-set default-fg "#ebdbb2"
+set default-bg "#efe3c4"
+set default-fg "#3b3630"
 
-set statusbar-bg "#1d2021"
-set statusbar-fg "#ebdbb2"
+set statusbar-bg "#dfd0ad"
+set statusbar-fg "#3b3630"
 
-set inputbar-bg "#1d2021"
-set inputbar-fg "#ebdbb2"
+set inputbar-bg "#dfd0ad"
+set inputbar-fg "#3b3630"
 
-set notification-bg "#282828"
-set notification-fg "#ebdbb2"
-set notification-error-bg "#fb4934"
-set notification-error-fg "#3c3836"
-set notification-warning-bg "#fe8019"
-set notification-warning-fg "#3c3836"
+set notification-bg "#efe3c4"
+set notification-fg "#3b3630"
+set notification-error-bg "#cc241d"
+set notification-error-fg "#fbf1c7"
+set notification-warning-bg "#d65d0e"
+set notification-warning-fg "#fbf1c7"
 
-set completion-bg "#1d2021"
-set completion-fg "#ebdbb2"
-set completion-highlight-bg "#fe8019"
-set completion-highlight-fg "#3c3836"
-set completion-group-bg "#282828"
-set completion-group-fg "#a89984"
+set completion-bg "#dfd0ad"
+set completion-fg "#3b3630"
+set completion-highlight-bg "#d65d0e"
+set completion-highlight-fg "#fbf1c7"
+set completion-group-bg "#efe3c4"
+set completion-group-fg "#7c6f64"
 
-set index-bg "#282828"
-set index-fg "#ebdbb2"
-set index-active-bg "#fe8019"
-set index-active-fg "#3c3836"
+set index-bg "#efe3c4"
+set index-fg "#3b3630"
+set index-active-bg "#d65d0e"
+set index-active-fg "#fbf1c7"
 
-set highlight-color "#fabd2f"
-set highlight-active-color "#fe8019"
+set highlight-color "#d79921"
+set highlight-active-color "#d65d0e"
 
-set render-loading-bg "#282828"
-set render-loading-fg "#ebdbb2"
+set render-loading-bg "#efe3c4"
+set render-loading-fg "#3b3630"
 
 # --- PDF-Seiten automatisch in Gruvbox Light umfaerben ---
 set recolor true
-set recolor-lightcolor "#282828"
-set recolor-darkcolor "#ebdbb2"
+set recolor-lightcolor "#efe3c4"
+set recolor-darkcolor "#3b3630"
 set recolor-keephue true

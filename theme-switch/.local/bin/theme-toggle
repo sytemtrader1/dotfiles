@@ -18,6 +18,7 @@ DARK_WP="$HOME/Bilder/wallpapers/elegant.png"
 
 python3 - "$NEXT" "$LIGHT_WP" "$DARK_WP" << 'PY'
 import os
+import re
 import sys
 
 mode, light_wp, dark_wp = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -75,8 +76,8 @@ for rel in targets:
 btop_path = os.path.join(dot, "btop/.config/btop/btop.conf")
 if os.path.isfile(btop_path):
     t = open(btop_path, "r", encoding="utf-8").read()
-    t = t.replace('color_theme = "gruvbox_{mode}_hc"', f'color_theme = "gruvbox_{mode}"')
-    t = t.replace('color_theme = "gruvbox_{mode}_hc"', f'color_theme = "gruvbox_{mode}"')
+    t = re.sub(r'^color_theme = .*', f'color_theme = "gruvbox_{mode}_hc"', t, flags=re.M)
+    t = re.sub(r'^color_theme = .*', f'color_theme = "gruvbox_{mode}_hc"', t, flags=re.M)
     open(btop_path, "w", encoding="utf-8").write(t)
 
 # Vim
@@ -85,8 +86,8 @@ if os.path.isfile(vim_path):
     t = open(vim_path, "r", encoding="utf-8").read()
     t = t.replace("set background=light", f"set background={mode}")
     t = t.replace("set background=dark", f"set background={mode}")
-    t = t.replace("gruvbox_contrast_light", f"gruvbox_contrast_{mode}")
-    t = t.replace("gruvbox_contrast_dark", f"gruvbox_contrast_{mode}")
+    t = re.sub(r'^color_theme = .*', f'color_theme = "gruvbox_{mode}_hc"', t, flags=re.M)
+    t = re.sub(r'^color_theme = .*', f'color_theme = "gruvbox_{mode}_hc"', t, flags=re.M)
     open(vim_path, "w", encoding="utf-8").write(t)
 
 # GTK 3 & GTK 2
