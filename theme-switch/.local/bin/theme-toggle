@@ -15,7 +15,7 @@ fi
 
 # Passendes Wallpaper waehlen (alles ausser Knights.png gilt als Dark-Wallpaper)
 LIGHT_WP="$HOME/Bilder/wallpapers/Knights.png"
-DARK_WP="$(find -L "$HOME/Bilder/wallpapers" -maxdepth 1 -type f ! -name "Knights.png" \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | sort | head -n1)"
+DARK_WP="$HOME/Bilder/wallpapers/elegant.png"
 [ -z "$DARK_WP" ] && DARK_WP="$LIGHT_WP"
 
 python3 - "$NEXT" "$LIGHT_WP" "$DARK_WP" << 'PY'
