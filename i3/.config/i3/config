@@ -219,3 +219,4 @@ exec_always --no-startup-id setxkbmap de
 
 # --- Audio (PipeWire konfliktfrei starten) ---
 exec --no-startup-id sh -c "pipewire & sleep 1; pgrep -x pipewire-pulse >/dev/null || pipewire-pulse & pgrep -x wireplumber >/dev/null || wireplumber &"
+bindsym $mod+Shift+t exec --no-startup-id ~/.local/bin/theme-toggle

@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STATE_FILE="$HOME/.cache/theme_mode"
+mkdir -p "$HOME/.cache"
+
+CURRENT="light"
+[ -f "$STATE_FILE" ] && CURRENT="$(cat "$STATE_FILE")"
+
+if [ "$CURRENT" = "light" ]; then
+    NEXT="dark"
+else
+    NEXT="light"
+fi
+
+# Passendes Wallpaper waehlen (alles ausser Knights.png gilt als Dark-Wallpaper)
+LIGHT_WP="$HOME/Bilder/wallpapers/Knights.png"
+DARK_WP="$(find -L "$HOME/Bilder/wallpapers" -maxdepth 1 -type f ! -name "Knights.png" \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | sort | head -n1)"
+[ -z "$DARK_WP" ] && DARK_WP="$LIGHT_WP"
+
+python3 - "$NEXT" "$LIGHT_WP" "$DARK_WP" << 'PY'
+import os
+import sys
+
+mode, light_wp, dark_wp = sys.argv[1], sys.argv[2], sys.argv[3]
+home = os.path.expanduser("~")
+dot = os.path.join(home, "dotfiles")
+
+pairs = [
+    ("#efe3c4", "#282828"),
+    ("#dfd0ad", "#1d2021"),
+    ("#3b3630", "#ebdbb2"),
+    ("#d65d0e", "#fe8019"),
+    ("#c7b897", "#504945"),
+    ("#7c6f64", "#a89984"),
+    ("#fbf1c7", "#282828"),
+]
+
+targets = [
+    "alacritty/.config/alacritty/alacritty.toml",
+    "i3/.config/i3/config",
+    "polybar/.config/polybar/config.ini",
+    "rofi/.config/rofi/gruvbox-light.rasi",
+    "dunst/.config/dunst/dunstrc",
+    "zathura/.config/zathura/zathurarc",
+]
+
+for rel in targets:
+    path = os.path.join(dot, rel)
+    if not os.path.isfile(path):
+        continue
+    text = open(path, "r", encoding="utf-8").read()
+    # Ueber Platzhalter tauschen, damit sich identische Zielwerte (#282828) nicht ueberschreiben
+    for i, (light_hex, dark_hex) in enumerate(pairs):
+        src = dark_hex if mode == "dark" else light_hex
+        token = f"__GRUV_TOKEN_{i}__"
+        text = text.replace(src, token).replace(src.upper(), token)
+    for i, (light_hex, dark_hex) in enumerate(pairs):
+        dst = dark_hex if mode == "dark" else light_hex
+        text = text.replace(f"__GRUV_TOKEN_{i}__", dst)
+    open(path, "w", encoding="utf-8").write(text)
+
+# btop umschalten
+btop_path = os.path.join(dot, "btop/.config/btop/btop.conf")
+if os.path.isfile(btop_path):
+    t = open(btop_path, "r", encoding="utf-8").read()
+    t = t.replace('color_theme = "gruvbox_light"', f'color_theme = "gruvbox_{mode}"')
+    t = t.replace('color_theme = "gruvbox_dark"', f'color_theme = "gruvbox_{mode}"')
+    open(btop_path, "w", encoding="utf-8").write(t)
+
+# Vim umschalten
+vim_path = os.path.join(dot, "vim/.vimrc")
+if os.path.isfile(vim_path):
+    t = open(vim_path, "r", encoding="utf-8").read()
+    t = t.replace("set background=light", f"set background={mode}")
+    t = t.replace("set background=dark", f"set background={mode}")
+    t = t.replace("gruvbox_contrast_light", f"gruvbox_contrast_{mode}")
+    t = t.replace("gruvbox_contrast_dark", f"gruvbox_contrast_{mode}")
+    open(vim_path, "w", encoding="utf-8").write(t)
+
+# GTK 3 & GTK 2 umschalten (nutzt Gruvbox-Orange-Dark, sobald installiert)
+gtk_theme = "Gruvbox-Orange-Light"
+prefer_dark = "0"
+if mode == "dark":
+    prefer_dark = "1"
+    if os.path.isdir(os.path.join(dot, "gtk/.themes/Gruvbox-Orange-Dark")):
+        gtk_theme = "Gruvbox-Orange-Dark"
+
+gtk3_path = os.path.join(dot, "gtk/.config/gtk-3.0/settings.ini")
+if os.path.isfile(gtk3_path):
+    t = open(gtk3_path, "r", encoding="utf-8").read()
+    for old_t in ("Gruvbox-Orange-Light", "Gruvbox-Orange-Dark"):
+        t = t.replace(old_t, gtk_theme)
+    t = t.replace("gtk-application-prefer-dark-theme=0", f"gtk-application-prefer-dark-theme={prefer_dark}")
+    t = t.replace("gtk-application-prefer-dark-theme=1", f"gtk-application-prefer-dark-theme={prefer_dark}")
+    open(gtk3_path, "w", encoding="utf-8").write(t)
+
+gtk2_path = os.path.join(dot, "gtk/.gtkrc-2.0")
+if os.path.isfile(gtk2_path):
+    t = open(gtk2_path, "r", encoding="utf-8").read()
+    for old_t in ("Gruvbox-Orange-Light", "Gruvbox-Orange-Dark"):
+        t = t.replace(old_t, gtk_theme)
+    open(gtk2_path, "w", encoding="utf-8").write(t)
+
+# Wallpaper-Zeile in i3 aktualisieren, damit der Modus auch nach Neustart bleibt
+i3_path = os.path.join(dot, "i3/.config/i3/config")
+if os.path.isfile(i3_path):
+    chosen_wp = dark_wp if mode == "dark" else light_wp
+    lines = open(i3_path, "r", encoding="utf-8").readlines()
+    new_lines = []
+    for line in lines:
+        if "feh --bg-fill" in line:
+            new_lines.append(f"exec_always --no-startup-id feh --bg-fill {chosen_wp}\n")
+        else:
+            new_lines.append(line)
+    open(i3_path, "w", encoding="utf-8").writelines(new_lines)
+PY
+
+echo "$NEXT" > "$STATE_FILE"
+
+if [ "$NEXT" = "dark" ]; then
+    feh --bg-fill "$DARK_WP"
+else
+    feh --bg-fill "$LIGHT_WP"
+fi
+
+i3-msg reload >/dev/null
+"$HOME/.config/polybar/launch.sh" >/dev/null 2>&1 &
+pkill -x dunst 2>/dev/null || true
+dunst >/dev/null 2>&1 &
+sleep 0.2
+notify-send -t 1200 "Theme gewechselt" "Gruvbox ${NEXT^} aktiv"
