@@ -13,10 +13,8 @@ else
     NEXT="light"
 fi
 
-# Passendes Wallpaper waehlen (alles ausser Knights.png gilt als Dark-Wallpaper)
 LIGHT_WP="$HOME/Bilder/wallpapers/Knights.png"
 DARK_WP="$HOME/Bilder/wallpapers/elegant.png"
-[ -z "$DARK_WP" ] && DARK_WP="$LIGHT_WP"
 
 python3 - "$NEXT" "$LIGHT_WP" "$DARK_WP" << 'PY'
 import os
@@ -26,14 +24,28 @@ mode, light_wp, dark_wp = sys.argv[1], sys.argv[2], sys.argv[3]
 home = os.path.expanduser("~")
 dot = os.path.join(home, "dotfiles")
 
+# Eindeutige 1:1-Paare (Light <-> Dark), keine doppelten Zielwerte
 pairs = [
-    ("#efe3c4", "#282828"),
-    ("#dfd0ad", "#1d2021"),
-    ("#3b3630", "#ebdbb2"),
-    ("#d65d0e", "#fe8019"),
-    ("#c7b897", "#504945"),
-    ("#7c6f64", "#a89984"),
-    ("#fbf1c7", "#282828"),
+    ("#efe3c4", "#282828"),  # Haupthintergrund
+    ("#dfd0ad", "#1d2021"),  # Sekundaerer Hintergrund (Leiste / Input)
+    ("#3b3630", "#ebdbb2"),  # Hauptschrift
+    ("#d65d0e", "#fe8019"),  # Akzent Orange
+    ("#c7b897", "#504945"),  # Inaktive Rahmen
+    ("#7c6f64", "#a89984"),  # Gedimmte Schrift
+    ("#fbf1c7", "#3c3836"),  # Kontrastflaeche / Text auf Akzent
+    ("#cc241d", "#fb4934"),  # Rot
+    ("#98971a", "#b8bb26"),  # Gruen
+    ("#d79921", "#fabd2f"),  # Gelb
+    ("#458588", "#83a598"),  # Blau
+    ("#b16286", "#d3869b"),  # Magenta
+    ("#689d6a", "#8ec07c"),  # Cyan
+    ("#928374", "#7c6f64"),  # Bright Black (kommentiert/muted)
+    ("#9d0006", "#cc241d"),  # Bright Red
+    ("#79740e", "#98971a"),  # Bright Green
+    ("#b57614", "#d79921"),  # Bright Yellow
+    ("#076678", "#458588"),  # Bright Blue
+    ("#8f3f71", "#b16286"),  # Bright Magenta
+    ("#427b58", "#689d6a"),  # Bright Cyan
 ]
 
 targets = [
@@ -50,9 +62,8 @@ for rel in targets:
     if not os.path.isfile(path):
         continue
     text = open(path, "r", encoding="utf-8").read()
-    # Ueber Platzhalter tauschen, damit sich identische Zielwerte (#282828) nicht ueberschreiben
     for i, (light_hex, dark_hex) in enumerate(pairs):
-        src = dark_hex if mode == "dark" else light_hex
+        src = light_hex if mode == "dark" else dark_hex
         token = f"__GRUV_TOKEN_{i}__"
         text = text.replace(src, token).replace(src.upper(), token)
     for i, (light_hex, dark_hex) in enumerate(pairs):
@@ -60,7 +71,7 @@ for rel in targets:
         text = text.replace(f"__GRUV_TOKEN_{i}__", dst)
     open(path, "w", encoding="utf-8").write(text)
 
-# btop umschalten
+# btop
 btop_path = os.path.join(dot, "btop/.config/btop/btop.conf")
 if os.path.isfile(btop_path):
     t = open(btop_path, "r", encoding="utf-8").read()
@@ -68,7 +79,7 @@ if os.path.isfile(btop_path):
     t = t.replace('color_theme = "gruvbox_dark"', f'color_theme = "gruvbox_{mode}"')
     open(btop_path, "w", encoding="utf-8").write(t)
 
-# Vim umschalten
+# Vim
 vim_path = os.path.join(dot, "vim/.vimrc")
 if os.path.isfile(vim_path):
     t = open(vim_path, "r", encoding="utf-8").read()
@@ -78,19 +89,18 @@ if os.path.isfile(vim_path):
     t = t.replace("gruvbox_contrast_dark", f"gruvbox_contrast_{mode}")
     open(vim_path, "w", encoding="utf-8").write(t)
 
-# GTK 3 & GTK 2 umschalten (nutzt Gruvbox-Orange-Dark, sobald installiert)
-gtk_theme = "Gruvbox-Orange-Light"
-prefer_dark = "0"
-if mode == "dark":
-    prefer_dark = "1"
-    if os.path.isdir(os.path.join(dot, "gtk/.themes/Gruvbox-Orange-Dark")):
-        gtk_theme = "Gruvbox-Orange-Dark"
+# GTK 3 & GTK 2
+gtk_theme = "Gruvbox-Orange-Dark" if mode == "dark" else "Gruvbox-Orange-Light"
+icon_theme = "Papirus-Dark" if mode == "dark" else "Papirus-Light"
+prefer_dark = "1" if mode == "dark" else "0"
 
 gtk3_path = os.path.join(dot, "gtk/.config/gtk-3.0/settings.ini")
 if os.path.isfile(gtk3_path):
     t = open(gtk3_path, "r", encoding="utf-8").read()
     for old_t in ("Gruvbox-Orange-Light", "Gruvbox-Orange-Dark"):
         t = t.replace(old_t, gtk_theme)
+    for old_i in ("Papirus-Light", "Papirus-Dark"):
+        t = t.replace(old_i, icon_theme)
     t = t.replace("gtk-application-prefer-dark-theme=0", f"gtk-application-prefer-dark-theme={prefer_dark}")
     t = t.replace("gtk-application-prefer-dark-theme=1", f"gtk-application-prefer-dark-theme={prefer_dark}")
     open(gtk3_path, "w", encoding="utf-8").write(t)
@@ -100,19 +110,21 @@ if os.path.isfile(gtk2_path):
     t = open(gtk2_path, "r", encoding="utf-8").read()
     for old_t in ("Gruvbox-Orange-Light", "Gruvbox-Orange-Dark"):
         t = t.replace(old_t, gtk_theme)
+    for old_i in ("Papirus-Light", "Papirus-Dark"):
+        t = t.replace(old_i, icon_theme)
     open(gtk2_path, "w", encoding="utf-8").write(t)
 
-# Wallpaper-Zeile in i3 aktualisieren, damit der Modus auch nach Neustart bleibt
+# Wallpaper-Zeile in i3 dauerhaft mitziehen
 i3_path = os.path.join(dot, "i3/.config/i3/config")
 if os.path.isfile(i3_path):
     chosen_wp = dark_wp if mode == "dark" else light_wp
     lines = open(i3_path, "r", encoding="utf-8").readlines()
-    new_lines = []
-    for line in lines:
-        if "feh --bg-fill" in line:
-            new_lines.append(f"exec_always --no-startup-id feh --bg-fill {chosen_wp}\n")
-        else:
-            new_lines.append(line)
+    new_lines = [
+        f"exec_always --no-startup-id feh --bg-fill {chosen_wp}\n"
+        if "feh --bg-fill" in line
+        else line
+        for line in lines
+    ]
     open(i3_path, "w", encoding="utf-8").writelines(new_lines)
 PY
 
