@@ -215,6 +215,6 @@ exec_always --no-startup-id setxkbmap de
 exec --no-startup-id sh -c "pipewire & sleep 1; pgrep -x pipewire-pulse >/dev/null || pipewire-pulse & pgrep -x wireplumber >/dev/null || wireplumber &"
 bindsym $mod+Shift+t exec --no-startup-id ~/.local/bin/theme-toggle
 exec_always --no-startup-id sh -c "pkill -x xsettingsd; xsettingsd &"
-bindsym XF86AudioRaiseVolume exec --no-startup-id ~/.local/bin/volume-ctl up
-bindsym XF86AudioLowerVolume exec --no-startup-id ~/.local/bin/volume-ctl down
-bindsym XF86AudioMute exec --no-startup-id ~/.local/bin/volume-ctl mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id /home/ralph/.local/bin/volume-ctl up
+bindsym XF86AudioLowerVolume exec --no-startup-id /home/ralph/.local/bin/volume-ctl down
+bindsym XF86AudioMute exec --no-startup-id /home/ralph/.local/bin/volume-ctl mute
